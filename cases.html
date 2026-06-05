@@ -6,119 +6,191 @@
     <title>应用案例 - PCT-100</title>
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+
         body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
-            color: #1a1a2e;
-            background: #f5f6fa;
+            font-family: "SF Mono", "Fira Code", "Consolas", "PingFang SC", "Microsoft YaHei", monospace;
+            color: #c0c0c0;
+            background: #0a0a0a;
             line-height: 1.75;
             display: flex;
             min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeInLeft {
+            from { opacity: 0; transform: translateX(-30px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        @keyframes blink {
+            0%, 100% { border-color: transparent; }
+            50% { border-color: #00e676; }
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
         }
 
         /* ====== 侧边栏 ====== */
         .sidebar {
             width: 260px;
             min-width: 260px;
-            background: #fff;
-            border-right: 1px solid #e8eaed;
+            background: #0d0d0d;
+            border-right: 1px solid #1a1a1a;
             padding: 32px 0;
             position: fixed;
             top: 0; left: 0; bottom: 0;
             overflow-y: auto;
             z-index: 100;
+            animation: fadeInLeft 0.6s ease;
+        }
+        .sidebar::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: linear-gradient(180deg, transparent 0%, rgba(0,230,118,0.02) 100%);
+            pointer-events: none;
         }
         .sidebar-header {
             padding: 0 28px 24px;
-            border-bottom: 1px solid #e8eaed;
+            border-bottom: 1px solid #1a1a1a;
             margin-bottom: 8px;
+            position: relative;
+            z-index: 1;
         }
         .sidebar-header h3 {
-            font-size: 15px;
+            font-size: 16px;
             font-weight: 700;
-            color: #1a1a2e;
-            letter-spacing: 0.5px;
+            color: #00e676;
+            letter-spacing: 2px;
+            text-transform: uppercase;
         }
         .sidebar-header .subtitle {
-            font-size: 12px;
-            color: #888;
+            font-size: 11px;
+            color: #666;
             margin-top: 4px;
+            letter-spacing: 1px;
         }
-        .sidebar-nav { padding: 12px 0; }
+        .sidebar-nav { padding: 12px 0; position: relative; z-index: 1; }
         .sidebar-nav a {
             display: block;
-            padding: 8px 28px;
-            font-size: 14px;
-            color: #555;
+            padding: 9px 28px;
+            font-size: 13px;
+            color: #888;
             text-decoration: none;
-            transition: all 0.2s;
-            border-left: 3px solid transparent;
+            transition: all 0.3s;
+            border-left: 2px solid transparent;
+            letter-spacing: 0.5px;
+            position: relative;
+        }
+        .sidebar-nav a::before {
+            content: '>';
+            position: absolute;
+            left: 12px;
+            opacity: 0;
+            transition: opacity 0.3s;
+            color: #00e676;
         }
         .sidebar-nav a:hover {
-            color: #2b5cd9;
-            background: #f0f4ff;
-            border-left-color: #2b5cd9;
+            color: #00e676;
+            background: rgba(0,230,118,0.05);
+            border-left-color: #00e676;
+            padding-left: 34px;
         }
+        .sidebar-nav a:hover::before { opacity: 1; }
         .sidebar-nav a.active {
-            color: #2b5cd9;
-            background: #f0f4ff;
-            border-left-color: #2b5cd9;
+            color: #00e676;
+            background: rgba(0,230,118,0.08);
+            border-left-color: #00e676;
             font-weight: 600;
         }
         .sidebar-footer {
             padding: 20px 28px;
-            border-top: 1px solid #e8eaed;
+            border-top: 1px solid #1a1a1a;
             margin-top: auto;
+            position: relative;
+            z-index: 1;
         }
         .sidebar-footer .page-links {
             display: flex; flex-direction: column; gap: 6px;
         }
         .sidebar-footer .page-links a {
-            font-size: 13px;
-            color: #2b5cd9;
+            font-size: 12px;
+            color: #00e676;
             text-decoration: none;
+            transition: all 0.3s;
+            letter-spacing: 0.5px;
         }
-        .sidebar-footer .page-links a:hover { text-decoration: underline; }
+        .sidebar-footer .page-links a:hover {
+            color: #69f0ae;
+            padding-left: 6px;
+        }
 
         /* ====== 主内容区 ====== */
         .main {
             margin-left: 260px;
             flex: 1;
             min-width: 0;
+            animation: fadeInUp 0.6s ease;
         }
 
-        /* ====== Hero ====== */
         .hero {
-            background: linear-gradient(135deg, #0d1b3e 0%, #1a3a6e 50%, #2b5cd9 100%);
-            padding: 64px 48px 56px;
+            background: #0a0a0a;
+            padding: 80px 48px 64px;
             position: relative;
             overflow: hidden;
+            border-bottom: 1px solid #1a1a1a;
         }
         .hero::before {
             content: '';
             position: absolute;
-            top: -50px; right: -80px;
-            width: 400px; height: 400px;
-            background: radial-gradient(circle, rgba(255,255,255,0.06) 0%, transparent 70%);
-            border-radius: 50%;
+            inset: 0;
+            background:
+                radial-gradient(ellipse at 30% 50%, rgba(0,230,118,0.06) 0%, transparent 60%),
+                radial-gradient(ellipse at 70% 50%, rgba(0,230,118,0.03) 0%, transparent 50%);
+        }
+        .hero::after {
+            content: '';
+            position: absolute;
+            top: 0; right: 0;
+            width: 300px; height: 100%;
+            background: url('https://images.unsplash.com/photo-1607799279861-4dd421887fb3?w=600&q=80') right center/cover no-repeat;
+            opacity: 0.1;
+            mask: linear-gradient(270deg, rgba(0,0,0,0.15) 0%, transparent 100%);
+            -webkit-mask: linear-gradient(270deg, rgba(0,0,0,0.15) 0%, transparent 100%);
         }
         .hero-content {
             position: relative; z-index: 1;
             max-width: 800px;
         }
         .hero h1 {
-            font-size: 38px;
+            font-size: 40px;
             color: #fff;
             font-weight: 800;
             margin-bottom: 10px;
-            letter-spacing: 1px;
+            letter-spacing: 2px;
+        }
+        .hero h1 span {
+            color: #00e676;
         }
         .hero p {
-            font-size: 16px;
-            color: rgba(255,255,255,0.7);
+            font-size: 15px;
+            color: #888;
             max-width: 600px;
+            border-left: 2px solid #333;
+            padding-left: 16px;
         }
 
-        /* ====== 内容区域 ====== */
         .content {
             max-width: 860px;
             padding: 48px 48px 80px;
@@ -126,17 +198,18 @@
 
         /* ====== 案例卡片 ====== */
         .case-card {
-            background: #fff;
-            border: 1px solid #e8eaed;
-            border-radius: 8px;
+            background: #0d0d0d;
+            border: 1px solid #1a1a1a;
+            border-radius: 4px;
             overflow: hidden;
             margin-bottom: 28px;
             display: flex;
             flex-wrap: wrap;
-            transition: box-shadow 0.2s;
+            transition: all 0.3s;
         }
         .case-card:hover {
-            box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+            border-color: #00e676;
+            box-shadow: 0 0 30px rgba(0,230,118,0.08);
         }
         .case-img {
             width: 280px;
@@ -144,12 +217,30 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 60px;
             flex-shrink: 0;
+            position: relative;
+            overflow: hidden;
         }
-        .case-img.c1 { background: linear-gradient(135deg, #eef2ff, #dbeafe); }
-        .case-img.c2 { background: linear-gradient(135deg, #fffbeb, #fef3c7); }
-        .case-img.c3 { background: linear-gradient(135deg, #ecfdf5, #d1fae5); }
+        .case-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: brightness(0.7) contrast(1.1);
+            transition: filter 0.5s;
+        }
+        .case-card:hover .case-img img {
+            filter: brightness(0.9) contrast(1.1);
+        }
+        .case-img .img-label {
+            position: absolute;
+            bottom: 10px; left: 10px;
+            background: rgba(0,0,0,0.75);
+            color: #00e676;
+            padding: 3px 10px;
+            font-size: 10px;
+            letter-spacing: 1px;
+            border-radius: 2px;
+        }
         .case-body {
             flex: 1;
             padding: 28px 32px;
@@ -158,7 +249,7 @@
         .case-body h2 {
             font-size: 19px;
             font-weight: 700;
-            color: #1a1a2e;
+            color: #fff;
             margin-bottom: 8px;
         }
         .case-body .tags {
@@ -167,38 +258,39 @@
         }
         .case-body .tags span {
             display: inline-block;
-            background: #f0f4ff;
-            color: #2b5cd9;
+            background: rgba(0,230,118,0.1);
+            color: #00e676;
             padding: 3px 12px;
-            border-radius: 4px;
-            font-size: 12px;
+            border-radius: 2px;
+            font-size: 11px;
             font-weight: 500;
+            letter-spacing: 0.5px;
         }
         .case-body p {
-            color: #555;
-            font-size: 14px;
+            color: #999;
+            font-size: 13px;
             margin-bottom: 8px;
         }
         .case-body .know-how {
             margin-top: 14px;
             padding-top: 14px;
-            border-top: 1px solid #f0f0f5;
-            font-size: 13px;
-            color: #2b5cd9;
+            border-top: 1px solid #1a1a1a;
+            font-size: 12px;
+            color: #00e676;
         }
 
         /* ====== 统计区 ====== */
         .stats-section {
-            background: #fff;
-            border: 1px solid #e8eaed;
-            border-radius: 8px;
+            background: #0d0d0d;
+            border: 1px solid #1a1a1a;
+            border-radius: 4px;
             padding: 36px 40px;
             text-align: center;
         }
         .stats-section h2 {
             font-size: 20px;
             font-weight: 700;
-            color: #1a1a2e;
+            color: #fff;
             margin-bottom: 24px;
         }
         .stats-grid {
@@ -212,24 +304,26 @@
             padding: 12px 24px;
         }
         .stat-item .num {
-            font-size: 36px;
+            font-size: 38px;
             font-weight: 800;
-            color: #2b5cd9;
+            color: #00e676;
+            font-family: "SF Mono", "Consolas", monospace;
         }
         .stat-item .label {
-            font-size: 14px;
-            color: #888;
+            font-size: 13px;
+            color: #666;
             margin-top: 4px;
+            letter-spacing: 1px;
         }
 
         footer {
-            border-top: 1px solid #e8eaed;
+            border-top: 1px solid #1a1a1a;
             padding: 32px 48px;
-            color: #999;
-            font-size: 13px;
+            color: #555;
+            font-size: 12px;
+            letter-spacing: 1px;
         }
 
-        /* ====== 响应式 ====== */
         @media (max-width: 860px) {
             body { flex-direction: column; }
             .sidebar {
@@ -237,23 +331,27 @@
                 width: 100%;
                 min-width: 100%;
                 border-right: none;
-                border-bottom: 1px solid #e8eaed;
+                border-bottom: 1px solid #1a1a1a;
                 padding: 16px 0;
+                animation: none;
             }
             .sidebar-header { padding: 0 20px 16px; }
             .sidebar-nav { display: flex; flex-wrap: wrap; padding: 8px 20px; gap: 4px; }
             .sidebar-nav a {
                 padding: 6px 14px;
                 border-left: none;
-                border-radius: 4px;
-                font-size: 13px;
+                border-radius: 2px;
+                font-size: 12px;
             }
+            .sidebar-nav a::before { display: none; }
+            .sidebar-nav a:hover { padding-left: 14px; }
             .sidebar-footer { display: none; }
-            .main { margin-left: 0; }
+            .main { margin-left: 0; animation: none; }
             .hero { padding: 40px 24px 36px; }
             .hero h1 { font-size: 28px; }
+            .hero::after { display: none; }
             .content { padding: 32px 20px 48px; }
-            .case-img { width: 100%; min-height: 140px; }
+            .case-img { width: 100%; min-height: 160px; }
             .case-body { padding: 20px; }
             .stats-section { padding: 24px 20px; }
         }
@@ -261,11 +359,10 @@
 </head>
 <body>
 
-<!-- ===== 侧边栏 ===== -->
 <aside class="sidebar">
     <div class="sidebar-header">
         <h3>PCT-100</h3>
-        <div class="subtitle">化工控制实训装置</div>
+        <div class="subtitle">ChemCtrl / ESP32 Embedded</div>
     </div>
     <nav class="sidebar-nav">
         <a href="#case1">案例一：温度监控</a>
@@ -275,27 +372,29 @@
     </nav>
     <div class="sidebar-footer">
         <div class="page-links">
-            <a href="index.html">→ 产品说明书</a>
-            <a href="cases.html">→ 应用案例</a>
-            <a href="about.html">→ 个人简介</a>
+            <a href="index.html">[ 产品说明书 ]</a>
+            <a href="cases.html">[ 应用案例 ]</a>
+            <a href="about.html">[ 个人简介 ]</a>
         </div>
     </div>
 </aside>
 
-<!-- ===== 主内容区 ===== -->
 <div class="main">
 
 <header class="hero">
     <div class="hero-content">
-        <h1>应用案例</h1>
+        <h1>应用<span>案例</span></h1>
         <p>PCT-100 化工控制实训装置在教学实训与项目开发中的应用场景</p>
     </div>
 </header>
 
 <div class="content">
 
-    <div class="case-card" id="case1">
-        <div class="case-img c1">&#x1F321;</div>
+    <div class="case-card reveal" id="case1">
+        <div class="case-img">
+            <img src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?w=600&q=80" alt="Temperature Sensor">
+            <div class="img-label">DS18B20</div>
+        </div>
         <div class="case-body">
             <h2>案例一：反应釜温度监控实训</h2>
             <div class="tags">
@@ -304,12 +403,15 @@
                 <span>阈值设定</span>
             </div>
             <p>利用 PCT-100 的 DS18B20 温度传感器实时监测模拟反应釜温度。当温度超过设定阈值时自动启动风扇降温，低于阈值时自动关闭。学生在实训中学习温度闭环控制原理、阈值设定方法及自动控制系统的搭建与调试。</p>
-            <div class="know-how">知识点：传感器采集 · 阈值比较 · 继电器控制 · 自动/手动模式切换</div>
+            <div class="know-how">> 知识点：传感器采集 · 阈值比较 · 继电器控制 · 自动/手动模式切换</div>
         </div>
     </div>
 
-    <div class="case-card" id="case2">
-        <div class="case-img c2">&#x1F4A1;</div>
+    <div class="case-card reveal" id="case2">
+        <div class="case-img">
+            <img src="https://images.unsplash.com/photo-1517077304055-6e89abbf09b0?w=600&q=80" alt="Light Sensor">
+            <div class="img-label">ADC</div>
+        </div>
         <div class="case-body">
             <h2>案例二：光照自适应调节系统</h2>
             <div class="tags">
@@ -318,12 +420,15 @@
                 <span>自动调节</span>
             </div>
             <p>通过光敏电阻采集环境光照强度，ADC 转换为数字量后与设定阈值比较。光照不足时自动开启照明，光照充足时自动关闭。模拟化工生产车间根据环境光线自动调节照明的实际工业场景。</p>
-            <div class="know-how">知识点：ADC 采集 · 光敏电阻特性 · 阈值控制 · 系统联调</div>
+            <div class="know-how">> 知识点：ADC 采集 · 光敏电阻特性 · 阈值控制 · 系统联调</div>
         </div>
     </div>
 
-    <div class="case-card" id="case3">
-        <div class="case-img c3">&#x1F4E1;</div>
+    <div class="case-card reveal" id="case3">
+        <div class="case-img">
+            <img src="https://images.unsplash.com/photo-1558346490-a72e53ae2d4f?w=600&q=80" alt="IoT MQTT">
+            <div class="img-label">MQTT</div>
+        </div>
         <div class="case-body">
             <h2>案例三：MQTT 远程监控实训</h2>
             <div class="tags">
@@ -332,27 +437,27 @@
                 <span>远程控制</span>
             </div>
             <p>通过 MQTT 协议将 PCT-100 接入物联网云平台，学生在手机或电脑上远程查看温度、光照数据，远程控制灯光和风扇。实训涵盖 MQTT 协议理解、JSON 数据格式、发布/订阅模式、远程控制逻辑设计等核心内容。</p>
-            <div class="know-how">知识点：MQTT 协议 · JSON 格式 · WiFi 通信 · 远程控制</div>
+            <div class="know-how">> 知识点：MQTT 协议 · JSON 格式 · WiFi 通信 · 远程控制</div>
         </div>
     </div>
 
-    <div class="stats-section" id="stats">
+    <div class="stats-section reveal" id="stats">
         <h2>实训数据一览</h2>
         <div class="stats-grid">
             <div class="stat-item">
-                <div class="num">3</div>
+                <div class="num">03</div>
                 <div class="label">核心实训模块</div>
             </div>
             <div class="stat-item">
-                <div class="num">8+</div>
+                <div class="num">08+</div>
                 <div class="label">可实训项目</div>
             </div>
             <div class="stat-item">
-                <div class="num">2</div>
+                <div class="num">02</div>
                 <div class="label">控制模式</div>
             </div>
             <div class="stat-item">
-                <div class="num">1</div>
+                <div class="num">01</div>
                 <div class="label">物联网链路</div>
             </div>
         </div>
@@ -361,10 +466,28 @@
 </div>
 
 <footer>
-    &copy; 2025 PCT-100 系列 · 应用案例
+    &copy; 2025 PCT-100 Series · Application Cases
 </footer>
 
 </div>
+
+<script>
+(function() {
+    var reveals = document.querySelectorAll('.reveal');
+    function revealOnScroll() {
+        for (var i = 0; i < reveals.length; i++) {
+            var el = reveals[i];
+            var top = el.getBoundingClientRect().top;
+            var windowH = window.innerHeight;
+            if (top < windowH - 80) {
+                el.classList.add('visible');
+            }
+        }
+    }
+    window.addEventListener('scroll', revealOnScroll);
+    window.addEventListener('load', revealOnScroll);
+})();
+</script>
 
 </body>
 </html>

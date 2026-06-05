@@ -6,119 +6,194 @@
     <title>个人简介 - PCT-100</title>
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+
         body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
-            color: #1a1a2e;
-            background: #f5f6fa;
+            font-family: "SF Mono", "Fira Code", "Consolas", "PingFang SC", "Microsoft YaHei", monospace;
+            color: #c0c0c0;
+            background: #0a0a0a;
             line-height: 1.75;
             display: flex;
             min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeInLeft {
+            from { opacity: 0; transform: translateX(-30px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(0,230,118,0.4); }
+            50% { box-shadow: 0 0 0 12px rgba(0,230,118,0); }
+        }
+        @keyframes progressFill {
+            from { width: 0; }
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
         }
 
         /* ====== 侧边栏 ====== */
         .sidebar {
             width: 260px;
             min-width: 260px;
-            background: #fff;
-            border-right: 1px solid #e8eaed;
+            background: #0d0d0d;
+            border-right: 1px solid #1a1a1a;
             padding: 32px 0;
             position: fixed;
             top: 0; left: 0; bottom: 0;
             overflow-y: auto;
             z-index: 100;
+            animation: fadeInLeft 0.6s ease;
+        }
+        .sidebar::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: linear-gradient(180deg, transparent 0%, rgba(0,230,118,0.02) 100%);
+            pointer-events: none;
         }
         .sidebar-header {
             padding: 0 28px 24px;
-            border-bottom: 1px solid #e8eaed;
+            border-bottom: 1px solid #1a1a1a;
             margin-bottom: 8px;
+            position: relative;
+            z-index: 1;
         }
         .sidebar-header h3 {
-            font-size: 15px;
+            font-size: 16px;
             font-weight: 700;
-            color: #1a1a2e;
-            letter-spacing: 0.5px;
+            color: #00e676;
+            letter-spacing: 2px;
+            text-transform: uppercase;
         }
         .sidebar-header .subtitle {
-            font-size: 12px;
-            color: #888;
+            font-size: 11px;
+            color: #666;
             margin-top: 4px;
+            letter-spacing: 1px;
         }
-        .sidebar-nav { padding: 12px 0; }
+        .sidebar-nav { padding: 12px 0; position: relative; z-index: 1; }
         .sidebar-nav a {
             display: block;
-            padding: 8px 28px;
-            font-size: 14px;
-            color: #555;
+            padding: 9px 28px;
+            font-size: 13px;
+            color: #888;
             text-decoration: none;
-            transition: all 0.2s;
-            border-left: 3px solid transparent;
+            transition: all 0.3s;
+            border-left: 2px solid transparent;
+            letter-spacing: 0.5px;
+            position: relative;
+        }
+        .sidebar-nav a::before {
+            content: '>';
+            position: absolute;
+            left: 12px;
+            opacity: 0;
+            transition: opacity 0.3s;
+            color: #00e676;
         }
         .sidebar-nav a:hover {
-            color: #2b5cd9;
-            background: #f0f4ff;
-            border-left-color: #2b5cd9;
+            color: #00e676;
+            background: rgba(0,230,118,0.05);
+            border-left-color: #00e676;
+            padding-left: 34px;
         }
+        .sidebar-nav a:hover::before { opacity: 1; }
         .sidebar-nav a.active {
-            color: #2b5cd9;
-            background: #f0f4ff;
-            border-left-color: #2b5cd9;
+            color: #00e676;
+            background: rgba(0,230,118,0.08);
+            border-left-color: #00e676;
             font-weight: 600;
         }
         .sidebar-footer {
             padding: 20px 28px;
-            border-top: 1px solid #e8eaed;
+            border-top: 1px solid #1a1a1a;
             margin-top: auto;
+            position: relative;
+            z-index: 1;
         }
         .sidebar-footer .page-links {
             display: flex; flex-direction: column; gap: 6px;
         }
         .sidebar-footer .page-links a {
-            font-size: 13px;
-            color: #2b5cd9;
+            font-size: 12px;
+            color: #00e676;
             text-decoration: none;
+            transition: all 0.3s;
+            letter-spacing: 0.5px;
         }
-        .sidebar-footer .page-links a:hover { text-decoration: underline; }
+        .sidebar-footer .page-links a:hover {
+            color: #69f0ae;
+            padding-left: 6px;
+        }
 
         /* ====== 主内容区 ====== */
         .main {
             margin-left: 260px;
             flex: 1;
             min-width: 0;
+            animation: fadeInUp 0.6s ease;
         }
 
-        /* ====== Hero ====== */
         .hero {
-            background: linear-gradient(135deg, #0d1b3e 0%, #1a3a6e 50%, #2b5cd9 100%);
-            padding: 64px 48px 56px;
+            background: #0a0a0a;
+            padding: 80px 48px 64px;
             position: relative;
             overflow: hidden;
+            border-bottom: 1px solid #1a1a1a;
         }
         .hero::before {
             content: '';
             position: absolute;
-            top: -50px; right: -80px;
-            width: 400px; height: 400px;
-            background: radial-gradient(circle, rgba(255,255,255,0.06) 0%, transparent 70%);
-            border-radius: 50%;
+            inset: 0;
+            background:
+                radial-gradient(ellipse at 30% 50%, rgba(0,230,118,0.06) 0%, transparent 60%),
+                radial-gradient(ellipse at 70% 50%, rgba(0,230,118,0.03) 0%, transparent 50%);
+        }
+        .hero::after {
+            content: '';
+            position: absolute;
+            top: 0; right: 0;
+            width: 300px; height: 100%;
+            background: url('https://images.unsplash.com/photo-1607799279861-4dd421887fb3?w=600&q=80') right center/cover no-repeat;
+            opacity: 0.1;
+            mask: linear-gradient(270deg, rgba(0,0,0,0.15) 0%, transparent 100%);
+            -webkit-mask: linear-gradient(270deg, rgba(0,0,0,0.15) 0%, transparent 100%);
         }
         .hero-content {
             position: relative; z-index: 1;
             max-width: 800px;
         }
         .hero h1 {
-            font-size: 38px;
+            font-size: 40px;
             color: #fff;
             font-weight: 800;
             margin-bottom: 10px;
-            letter-spacing: 1px;
+            letter-spacing: 2px;
+        }
+        .hero h1 span {
+            color: #00e676;
         }
         .hero p {
-            font-size: 16px;
-            color: rgba(255,255,255,0.7);
+            font-size: 15px;
+            color: #888;
             max-width: 600px;
+            border-left: 2px solid #333;
+            padding-left: 16px;
         }
 
-        /* ====== 内容区域 ====== */
         .content {
             max-width: 860px;
             padding: 48px 48px 80px;
@@ -126,9 +201,9 @@
 
         /* ====== 个人卡片 ====== */
         .profile-card {
-            background: #fff;
-            border: 1px solid #e8eaed;
-            border-radius: 8px;
+            background: #0d0d0d;
+            border: 1px solid #1a1a1a;
+            border-radius: 4px;
             padding: 36px;
             display: flex;
             gap: 32px;
@@ -140,47 +215,58 @@
             width: 120px;
             height: 120px;
             border-radius: 50%;
-            background: linear-gradient(135deg, #2b5cd9, #1a3a6e);
+            background: linear-gradient(135deg, #0a0a0a, #1a3a1a);
+            border: 2px solid #00e676;
             display: flex;
             align-items: center;
             justify-content: center;
-            color: #fff;
+            color: #00e676;
             font-size: 44px;
             font-weight: 700;
             flex-shrink: 0;
+            animation: pulse 2.5s infinite;
         }
         .profile-info { flex: 1; min-width: 240px; }
         .profile-info h2 {
             font-size: 24px;
             font-weight: 700;
-            color: #1a1a2e;
+            color: #fff;
         }
         .profile-info .subtitle {
-            color: #2b5cd9;
+            color: #00e676;
             font-weight: 500;
             margin-bottom: 10px;
-            font-size: 14px;
+            font-size: 13px;
+            letter-spacing: 1px;
         }
         .profile-info p {
-            color: #555;
-            font-size: 14px;
+            color: #999;
+            font-size: 13px;
         }
 
         /* ====== 通用卡片 ====== */
         .card {
-            background: #fff;
-            border: 1px solid #e8eaed;
-            border-radius: 8px;
+            background: #0d0d0d;
+            border: 1px solid #1a1a1a;
+            border-radius: 4px;
             padding: 32px 36px;
             margin-bottom: 24px;
         }
         .card h2 {
             font-size: 20px;
             font-weight: 700;
-            color: #1a1a2e;
+            color: #fff;
             margin-bottom: 18px;
             padding-bottom: 10px;
-            border-bottom: 2px solid #f0f0f5;
+            border-bottom: 1px solid #1a1a1a;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .card h2::before {
+            content: '#';
+            color: #00e676;
+            font-weight: 400;
         }
 
         /* ====== 技能标签 ====== */
@@ -190,12 +276,20 @@
             gap: 8px;
         }
         .skill {
-            background: #f0f4ff;
-            color: #2b5cd9;
+            background: rgba(0,230,118,0.08);
+            color: #00e676;
             padding: 6px 16px;
-            border-radius: 4px;
-            font-size: 13px;
+            border-radius: 2px;
+            font-size: 12px;
             font-weight: 500;
+            letter-spacing: 0.5px;
+            border: 1px solid transparent;
+            transition: all 0.3s;
+            cursor: default;
+        }
+        .skill:hover {
+            border-color: #00e676;
+            background: rgba(0,230,118,0.12);
         }
 
         /* ====== 技能条 ====== */
@@ -206,20 +300,21 @@
             display: flex;
             justify-content: space-between;
             margin-bottom: 4px;
-            font-size: 14px;
+            font-size: 13px;
         }
-        .skill-bar .label span:first-child { font-weight: 500; color: #333; }
-        .skill-bar .label span:last-child { color: #2b5cd9; font-size: 13px;}
+        .skill-bar .label span:first-child { font-weight: 500; color: #ccc; }
+        .skill-bar .label span:last-child { color: #00e676; font-size: 12px; }
         .skill-bar .bar {
-            height: 6px;
-            background: #e8eaed;
-            border-radius: 3px;
+            height: 5px;
+            background: #1a1a1a;
+            border-radius: 2px;
             overflow: hidden;
         }
         .skill-bar .bar .fill {
             height: 100%;
-            border-radius: 3px;
-            background: #2b5cd9;
+            border-radius: 2px;
+            background: #00e676;
+            transition: width 1.5s ease;
         }
         .fill-90 { width: 90%; }
         .fill-85 { width: 85%; }
@@ -238,13 +333,13 @@
             left: 8px;
             top: 6px;
             bottom: 6px;
-            width: 2px;
-            background: #dbeafe;
+            width: 1px;
+            background: #1a1a1a;
         }
         .tl-item {
             position: relative;
             padding: 10px 0 10px 20px;
-            border-bottom: 1px solid #f5f5f5;
+            border-bottom: 1px solid #1a1a1a;
         }
         .tl-item:last-child { border: none; }
         .tl-item::before {
@@ -252,42 +347,70 @@
             position: absolute;
             left: -24px;
             top: 16px;
-            width: 10px;
-            height: 10px;
+            width: 8px;
+            height: 8px;
             border-radius: 50%;
-            background: #2b5cd9;
-            border: 2px solid #dbeafe;
+            background: #00e676;
         }
         .tl-item .year {
             display: inline-block;
-            background: #2b5cd9;
-            color: #fff;
+            background: #00e676;
+            color: #0a0a0a;
             padding: 2px 12px;
-            border-radius: 4px;
-            font-size: 12px;
-            font-weight: 600;
+            border-radius: 2px;
+            font-size: 11px;
+            font-weight: 700;
             margin-right: 10px;
+            letter-spacing: 0.5px;
         }
         .tl-item strong {
-            color: #1a1a2e;
+            color: #fff;
+            font-size: 14px;
         }
         .tl-item span {
-            color: #555;
-            font-size: 14px;
+            color: #999;
+            font-size: 13px;
         }
         .card p {
-            color: #555;
-            font-size: 14px;
-        }
-
-        footer {
-            border-top: 1px solid #e8eaed;
-            padding: 32px 48px;
             color: #999;
             font-size: 13px;
         }
 
-        /* ====== 响应式 ====== */
+        /* ====== 嵌入式图片 ====== */
+        .img-block {
+            margin: 20px 0;
+            border-radius: 4px;
+            overflow: hidden;
+            border: 1px solid #1a1a1a;
+            position: relative;
+        }
+        .img-block img {
+            width: 100%;
+            display: block;
+            filter: brightness(0.85) contrast(1.1);
+            transition: filter 0.5s;
+        }
+        .img-block:hover img {
+            filter: brightness(1) contrast(1.1);
+        }
+        .img-block .caption {
+            position: absolute;
+            bottom: 0; left: 0; right: 0;
+            background: linear-gradient(transparent, rgba(0,0,0,0.8));
+            color: #00e676;
+            padding: 20px 16px 10px;
+            font-size: 12px;
+            letter-spacing: 1px;
+        }
+
+        footer {
+            border-top: 1px solid #1a1a1a;
+            padding: 32px 48px;
+            color: #555;
+            font-size: 12px;
+            letter-spacing: 1px;
+        }
+
         @media (max-width: 860px) {
             body { flex-direction: column; }
             .sidebar {
@@ -295,21 +418,25 @@
                 width: 100%;
                 min-width: 100%;
                 border-right: none;
-                border-bottom: 1px solid #e8eaed;
+                border-bottom: 1px solid #1a1a1a;
                 padding: 16px 0;
+                animation: none;
             }
             .sidebar-header { padding: 0 20px 16px; }
             .sidebar-nav { display: flex; flex-wrap: wrap; padding: 8px 20px; gap: 4px; }
             .sidebar-nav a {
                 padding: 6px 14px;
                 border-left: none;
-                border-radius: 4px;
-                font-size: 13px;
+                border-radius: 2px;
+                font-size: 12px;
             }
+            .sidebar-nav a::before { display: none; }
+            .sidebar-nav a:hover { padding-left: 14px; }
             .sidebar-footer { display: none; }
-            .main { margin-left: 0; }
+            .main { margin-left: 0; animation: none; }
             .hero { padding: 40px 24px 36px; }
             .hero h1 { font-size: 28px; }
+            .hero::after { display: none; }
             .content { padding: 32px 20px 48px; }
             .profile-card { padding: 24px; }
             .card { padding: 22px 18px; }
@@ -318,11 +445,10 @@
 </head>
 <body>
 
-<!-- ===== 侧边栏 ===== -->
 <aside class="sidebar">
     <div class="sidebar-header">
         <h3>PCT-100</h3>
-        <div class="subtitle">化工控制实训装置</div>
+        <div class="subtitle">ChemCtrl / ESP32 Embedded</div>
     </div>
     <nav class="sidebar-nav">
         <a href="#profile">基本信息</a>
@@ -332,35 +458,40 @@
     </nav>
     <div class="sidebar-footer">
         <div class="page-links">
-            <a href="index.html">→ 产品说明书</a>
-            <a href="cases.html">→ 应用案例</a>
-            <a href="about.html">→ 个人简介</a>
+            <a href="index.html">[ 产品说明书 ]</a>
+            <a href="cases.html">[ 应用案例 ]</a>
+            <a href="about.html">[ 个人简介 ]</a>
         </div>
     </div>
 </aside>
 
-<!-- ===== 主内容区 ===== -->
 <div class="main">
 
 <header class="hero">
     <div class="hero-content">
-        <h1>个人简介</h1>
-        <p>嵌入式开发学习者 · 物联网技术爱好者</p>
+        <h1>个人<span>简介</span></h1>
+        <p>Embedded Developer · IoT Enthusiast · ESP32 Firmware Engineer</p>
     </div>
 </header>
 
 <div class="content">
 
-    <div class="profile-card" id="profile">
+    <div class="profile-card reveal" id="profile">
         <div class="avatar">A</div>
         <div class="profile-info">
             <h2>Alone2077</h2>
-            <div class="subtitle">嵌入式开发 / IoT 学习者</div>
+            <div class="subtitle">> Embedded Developer / IoT Engineer</div>
             <p>热衷于 ESP32 嵌入式开发、传感器应用、物联网通信技术。PCT-100 化工控制实训装置从硬件搭建、固件编程到 MQTT 通信协议、Web 展示全部独立完成。</p>
         </div>
     </div>
 
-    <div class="card" id="skills">
+    <!-- 嵌入式图片 -->
+    <div class="img-block reveal">
+        <img src="https://images.unsplash.com/photo-1607799279861-4dd421887fb3?w=900&q=80" alt="Embedded Programming">
+        <div class="caption">// Embedded Firmware Development</div>
+    </div>
+
+    <div class="card reveal" id="skills">
         <h2>技能专长</h2>
         <div class="skills">
             <span class="skill">ESP32 / Arduino</span>
@@ -396,7 +527,7 @@
         </div>
     </div>
 
-    <div class="card" id="projects">
+    <div class="card reveal" id="projects">
         <h2>项目经历</h2>
         <div class="timeline">
             <div class="tl-item">
@@ -417,7 +548,7 @@
         </div>
     </div>
 
-    <div class="card" id="education">
+    <div class="card reveal" id="education">
         <h2>教育背景</h2>
         <p>化工自动化技术专业 — 正在学习工业控制、PLC编程、传感器技术、物联网应用等课程。致力于将传统的化工自动化与新兴的物联网技术结合。</p>
     </div>
@@ -425,10 +556,28 @@
 </div>
 
 <footer>
-    &copy; 2025 PCT-100 系列 · 个人简介
+    &copy; 2025 PCT-100 Series · About Developer
 </footer>
 
 </div>
+
+<script>
+(function() {
+    var reveals = document.querySelectorAll('.reveal');
+    function revealOnScroll() {
+        for (var i = 0; i < reveals.length; i++) {
+            var el = reveals[i];
+            var top = el.getBoundingClientRect().top;
+            var windowH = window.innerHeight;
+            if (top < windowH - 80) {
+                el.classList.add('visible');
+            }
+        }
+    }
+    window.addEventListener('scroll', revealOnScroll);
+    window.addEventListener('load', revealOnScroll);
+})();
+</script>
 
 </body>
 </html>
