@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PCT-100 化工控制实训装置 - 产品说明书</title>
+    <style>
+        /* ====== 全局 ====== */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: "Microsoft YaHei", "PingFang SC", Arial, sans-serif;
+            color: #333;
+            background: #f5f7fa;
+            line-height: 1.8;
+        }
+        a { color: #1a73e8; text-decoration: none; }
+        a:hover { text-decoration: underline; }
+
+        /* ====== 导航栏 ====== */
+        nav {
+            position: sticky;
+            top: 0;
+            background: #1a3a5c;
+            padding: 14px 40px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            z-index: 100;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+        }
+        nav .logo {
+            color: #fff;
+            font-size: 20px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+        nav .nav-links a {
+            color: #cfddee;
+            margin-left: 28px;
+            font-size: 15px;
+            transition: color 0.2s;
+        }
+        nav .nav-links a:hover {
+            color: #fff;
+            text-decoration: none;
+        }
+
+        /* ====== 页头横幅 ====== */
+        .hero {
+            background: linear-gradient(135deg, #1a3a5c 0%, #2d6a9f 100%);
+            color: #fff;
+            text-align: center;
+            padding: 70px 20px 60px;
+        }
+        .hero h1 {
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        .hero p {
+            font-size: 18px;
+            opacity: 0.85;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* ====== 内容容器 ====== */
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        /* ====== 章节 ====== */
+        section {
+            background: #fff;
+            border-radius: 10px;
+            padding: 35px 40px;
+            margin-bottom: 28px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+        }
+        section h2 {
+            font-size: 22px;
+            color: #1a3a5c;
+            border-left: 4px solid #2d6a9f;
+            padding-left: 14px;
+            margin-bottom: 18px;
+        }
+        section h3 {
+            font-size: 17px;
+            color: #2d6a9f;
+            margin: 18px 0 8px;
+        }
+
+        /* ====== 参数表格 ====== */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 12px 0;
+        }
+        th, td {
+            border: 1px solid #e0e5ea;
+            padding: 10px 14px;
+            text-align: left;
+        }
+        th {
+            background: #f0f4f9;
+            font-weight: 600;
+            color: #1a3a5c;
+        }
+        tr:nth-child(even) td {
+            background: #fafbfc;
+        }
+
+        /* ====== 步骤列表 ====== */
+        ol.steps, ul.list {
+            margin: 10px 0 10px 22px;
+        }
+        ol.steps li, ul.list li {
+            margin-bottom: 6px;
+        }
+
+        /* ====== 注意/警告框 ====== */
+        .note {
+            background: #fff8e1;
+            border-left: 4px solid #f9a825;
+            padding: 12px 18px;
+            border-radius: 4px;
+            margin: 12px 0;
+        }
+        .warning {
+            background: #fce4e4;
+            border-left: 4px solid #d32f2f;
+            padding: 12px 18px;
+            border-radius: 4px;
+            margin: 12px 0;
+        }
+
+        /* ====== 页脚 ====== */
+        footer {
+            text-align: center;
+            padding: 30px 20px;
+            color: #888;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ==================== 导航栏 ==================== -->
+    <nav>
+        <div class="logo">PCT-100 系列</div>
+        <div class="nav-links">
+            <a href="instruction.html">产品说明书</a>
+            <a href="index.html">首页</a>
+            <a href="about.html">关于我们</a>
+        </div>
+    </nav>
+
+    <!-- ==================== 页头 ==================== -->
+    <header class="hero">
+        <h1>化工控制实训装置</h1>
+        <p>PCT-100 系列 — 面向工业4.0的智能化工实训平台<br>集成传感器采集、自动控制、MQTT物联网通信</p>
+    </header>
+
+    <!-- ==================== 正文 ==================== -->
+    <div class="container">
+
+        <!-- 1. 产品概述 -->
+        <section>
+            <h2>1. 产品概述</h2>
+            <p>化工控制实训装置 PCT-100 是一款基于 ESP32 微控制器的智能实训设备，专为化工自动化控制教学与实训设计。设备集成了光照传感器、温度传感器、继电器执行模块、RGB 状态指示以及 MQTT 物联网通信能力，可模拟化工生产中的环境监测、自动调控、远程监控等核心场景。</p>
+            <p>本装置支持<strong>自动模式</strong>与<strong>手动模式</strong>两种运行方式，用户可通过按键切换，也可通过 MQTT 远程下发指令。适用于职业院校、高等院校的化工自动化、物联网应用技术等相关专业实训教学。</p>
+        </section>
+
+        <!-- 2. 技术参数 -->
+        <section>
+            <h2>2. 技术参数</h2>
+            <table>
+                <tr><th>参数项</th><th>规格</th></tr>
+                <tr><td>主控芯片</td><td>ESP32（双核 Xtensa LX6, 240MHz）</td></tr>
+                <tr><td>WiFi 通信</td><td>802.11 b/g/n（2.4GHz）</td></tr>
+                <tr><td>MQTT 协议</td><td>支持（PubSubClient 库）</td></tr>
+                <tr><td>光照传感器</td><td>光敏电阻 + ADC 采集（0~4095）</td></tr>
+                <tr><td>温度传感器</td><td>DS18B20（-55°C ~ +125°C）</td></tr>
+                <tr><td>执行单元</td><td>2 路继电器（灯光 / 风扇）</td></tr>
+                <tr><td>状态指示</td><td>RGB LED（NeoPixel）</td></tr>
+                <tr><td>人机交互</td><td>OLED 128×64 显示屏 + 2 个按键</td></tr>
+                <tr><td>供电电压</td><td>DC 12V（板载 5V / 3.3V 稳压）</td></tr>
+            </table>
+        </section>
+
+        <!-- 3. 硬件接口 -->
+        <section>
+            <h2>3. 硬件接口说明</h2>
+            <ul class="list">
+                <li><strong>GPIO 4 / 5</strong> — I²C 总线（OLED 显示屏 SDA / SCL）</li>
+                <li><strong>GPIO 2</strong> — 板载运行指示灯（低电平驱动）</li>
+                <li><strong>GPIO 15</strong> — 光照传感器 ADC 输入</li>
+                <li><strong>GPIO 16</strong> — 灯光继电器控制</li>
+                <li><strong>GPIO 17</strong> — 风扇继电器控制</li>
+                <li><strong>GPIO 18</strong> — RGB LED（NeoPixel）数据线</li>
+                <li><strong>GPIO 19</strong> — DS18B20 温度传感器数据线</li>
+                <li><strong>GPIO 32 / 33</strong> — 按键 KEY1 / KEY2 输入</li>
+            </ul>
+        </section>
+
+        <!-- 4. 使用说明 -->
+        <section>
+            <h2>4. 使用说明</h2>
+
+            <h3>4.1 开机与 WiFi 配网</h3>
+            <ol class="steps">
+                <li>接通 12V 电源，系统自动启动。</li>
+                <li>首次使用自动进入 WiFi 配网模式，OLED 显示可用 WiFi 列表。</li>
+                <li>通过按键选择目标 WiFi 并输入密码（串口调试助手输入）。</li>
+                <li>连接成功后，系统自动保存 WiFi 配置，下次开机自动连接。</li>
+            </ol>
+
+            <h3>4.2 MQTT 配置</h3>
+            <ol class="steps">
+                <li>WiFi 连接成功后，进入 MQTT 连接流程。</li>
+                <li>串口发送 <code>M</code> 进入 MQTT 配置模式。</li>
+                <li>按提示依次输入：服务器地址 → 端口 → 用户名 → 密码 → 设备ID。</li>
+                <li>配置保存后自动连接 MQTT 服务器。</li>
+            </ol>
+            <div class="note">
+                💡 MQTT 默认参数可通过源码 <code>mqtt_client.h</code> 中的宏定义修改。
+            </div>
+
+            <h3>4.3 模式操作</h3>
+            <ul class="list">
+                <li><strong>KEY1</strong> — 总开关：按住开启系统，再按关闭。</li>
+                <li><strong>KEY2</strong> 单击 — 手动模式下切换工步（00→01→10→11→00...）。</li>
+                <li><strong>KEY2</strong> 长按 2 秒 — 切换 自动/手动 模式。</li>
+            </ul>
+
+            <h3>4.4 自动模式</h3>
+            <ul class="list">
+                <li>灯光：低于阈值自动开灯，高于阈值自动关灯。</li>
+                <li>风扇：高于阈值自动开扇，低于阈值自动关扇。</li>
+                <li>阈值可通过 MQTT 远程调节。</li>
+            </ul>
+        </section>
+
+        <!-- 5. LED 状态指示 -->
+        <section>
+            <h2>5. LED 状态指示说明</h2>
+            <table>
+                <tr><th>系统状态</th><th>LED 灯效</th></tr>
+                <tr><td>WiFi 未连接</td><td>红(200ms) → 绿(200ms) → 灭(500ms) 循环</td></tr>
+                <tr><td>WiFi 已连 / MQTT 未连</td><td>红(500ms) → 绿(500ms) → 灭(500ms) → 蓝(500ms) → 灭(500ms) 循环</td></tr>
+                <tr><td>全部正常</td><td>灭→红(1s渐变) → 红→绿(1s) → 绿→蓝(1s) → 蓝→灭(1s) → 灭(200ms) 循环</td></tr>
+                <tr><td>温度越界警报</td><td>红(500ms) → 绿(500ms) → 蓝(500ms) → 灭(700ms) 循环</td></tr>
+                <tr><td>系统关闭</td><td>全灭</td></tr>
+            </table>
+        </section>
+
+        <!-- 6. MQTT 通信协议 -->
+        <section>
+            <h2>6. MQTT 通信协议</h2>
+            <table>
+                <tr><th>主题</th><th>方向</th><th>说明</th></tr>
+                <tr><td><code>chemctrl/&lt;设备ID&gt;/command</code></td><td>订阅</td><td>接收远程控制指令</td></tr>
+                <tr><td><code>chemctrl/&lt;设备ID&gt;/status</code></td><td>发布</td><td>上报设备运行状态</td></tr>
+            </table>
+
+            <h3>6.1 控制指令格式 (JSON)</h3>
+            <pre style="background:#f5f5f5;padding:12px;border-radius:4px;overflow-x:auto;">
+{
+    "light": 1,           // 灯光 0/1
+    "fan": 1,             // 风扇 0/1
+    "mode": "auto",       // "auto" | "manual"
+    "light_threshold": 2000,  // 光照阈值
+    "temp_threshold": 28.0    // 温度阈值
+}
+            </pre>
+
+            <h3>6.2 状态上报格式 (JSON)</h3>
+            <pre style="background:#f5f5f5;padding:12px;border-radius:4px;overflow-x:auto;">
+{
+    "temperature": 25.3,
+    "lux": 1860,
+    "mode": "auto",
+    "light_on": 1,
+    "fan_on": 0,
+    "light_threshold": 2000,
+    "temp_threshold": 28.0
+}
+            </pre>
+        </section>
+
+        <!-- 7. 注意事项 -->
+        <section>
+            <h2>7. 注意事项</h2>
+            <div class="warning">
+                ⚠️ 本装置为教学实训设备，请勿用于工业现场控制。
+            </div>
+            <ul class="list">
+                <li>供电电压请使用 DC 12V 稳压电源，超出范围可能损坏设备。</li>
+                <li>MQTT 服务器地址需保证与 ESP32 在同一网络可达。</li>
+                <li>WiFi 配网时，若 2 分钟内无操作则自动重启。</li>
+                <li>清除 WiFi 配置：串口发送 <code>C</code>，设备重启后重新配网。</li>
+                <li>RS485 接口为预留扩展，当前固件未启用。</li>
+            </ul>
+        </section>
+
+        <!-- 8. 售后服务 -->
+        <section>
+            <h2>8. 售后服务</h2>
+            <ul class="list">
+                <li>技术支持邮箱：support@chemctrl.com</li>
+                <li>固件源码：<a href="#">https://github.com/example/pct100</a></li>
+                <li>MQTT 服务器建议：使用本地部署或主流云平台。</li>
+            </ul>
+        </section>
+
+    </div>
+
+    <!-- ==================== 页脚 ==================== -->
+    <footer>
+        &copy; 2025 化工控制实训装置 PCT-100 系列 &nbsp;|&nbsp; 产品说明书 v1.0
+    </footer>
+
+</body>
+</html>
