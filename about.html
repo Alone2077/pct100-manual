@@ -6,176 +6,311 @@
     <title>个人简介 - PCT-100</title>
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
-        html { scroll-behavior: smooth; }
         body {
-            font-family: "Microsoft YaHei", "PingFang SC", Arial, sans-serif;
-            color: #2c3e50;
-            background: #f0f4f8;
-            line-height: 1.8;
-        }
-        nav {
-            position: fixed; top: 0; left: 0; width: 100%;
-            background: rgba(15, 35, 60, 0.95);
-            backdrop-filter: blur(12px);
-            padding: 12px 40px;
-            display: flex; align-items: center; justify-content: space-between;
-            z-index: 1000;
-            box-shadow: 0 2px 20px rgba(0,0,0,0.15);
-        }
-        nav .logo {
-            color: #fff; font-size: 20px; font-weight: 700;
-            background: linear-gradient(135deg, #60a5fa, #a78bfa);
-            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-        }
-        nav .nav-links a {
-            color: rgba(255,255,255,0.75);
-            margin-left: 30px; font-size: 14px; font-weight: 500;
-            transition: all 0.3s; text-decoration: none;
-            padding: 4px 0; border-bottom: 2px solid transparent;
-        }
-        nav .nav-links a:hover,
-        nav .nav-links a.active {
-            color: #fff; border-bottom-color: #60a5fa;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+            color: #1a1a2e;
+            background: #f5f6fa;
+            line-height: 1.75;
+            display: flex;
+            min-height: 100vh;
         }
 
+        /* ====== 侧边栏 ====== */
+        .sidebar {
+            width: 260px;
+            min-width: 260px;
+            background: #fff;
+            border-right: 1px solid #e8eaed;
+            padding: 32px 0;
+            position: fixed;
+            top: 0; left: 0; bottom: 0;
+            overflow-y: auto;
+            z-index: 100;
+        }
+        .sidebar-header {
+            padding: 0 28px 24px;
+            border-bottom: 1px solid #e8eaed;
+            margin-bottom: 8px;
+        }
+        .sidebar-header h3 {
+            font-size: 15px;
+            font-weight: 700;
+            color: #1a1a2e;
+            letter-spacing: 0.5px;
+        }
+        .sidebar-header .subtitle {
+            font-size: 12px;
+            color: #888;
+            margin-top: 4px;
+        }
+        .sidebar-nav { padding: 12px 0; }
+        .sidebar-nav a {
+            display: block;
+            padding: 8px 28px;
+            font-size: 14px;
+            color: #555;
+            text-decoration: none;
+            transition: all 0.2s;
+            border-left: 3px solid transparent;
+        }
+        .sidebar-nav a:hover {
+            color: #2b5cd9;
+            background: #f0f4ff;
+            border-left-color: #2b5cd9;
+        }
+        .sidebar-nav a.active {
+            color: #2b5cd9;
+            background: #f0f4ff;
+            border-left-color: #2b5cd9;
+            font-weight: 600;
+        }
+        .sidebar-footer {
+            padding: 20px 28px;
+            border-top: 1px solid #e8eaed;
+            margin-top: auto;
+        }
+        .sidebar-footer .page-links {
+            display: flex; flex-direction: column; gap: 6px;
+        }
+        .sidebar-footer .page-links a {
+            font-size: 13px;
+            color: #2b5cd9;
+            text-decoration: none;
+        }
+        .sidebar-footer .page-links a:hover { text-decoration: underline; }
+
+        /* ====== 主内容区 ====== */
+        .main {
+            margin-left: 260px;
+            flex: 1;
+            min-width: 0;
+        }
+
+        /* ====== Hero ====== */
         .hero {
-            height: 50vh; min-height: 320px;
-            background: linear-gradient(135deg, #0f233c, #1a4a7a 50%, #7c3aed);
-            display: flex; align-items: center; justify-content: center;
-            text-align: center;
-            position: relative; overflow: hidden;
-            margin-top: 56px;
+            background: linear-gradient(135deg, #0d1b3e 0%, #1a3a6e 50%, #2b5cd9 100%);
+            padding: 64px 48px 56px;
+            position: relative;
+            overflow: hidden;
         }
         .hero::before {
             content: '';
-            position: absolute; inset: 0;
-            background: url('https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=1400&q=80') center/cover no-repeat;
-            opacity: 0.15;
+            position: absolute;
+            top: -50px; right: -80px;
+            width: 400px; height: 400px;
+            background: radial-gradient(circle, rgba(255,255,255,0.06) 0%, transparent 70%);
+            border-radius: 50%;
         }
-        .hero-content { position: relative; z-index: 1; padding: 0 20px; }
-        .hero h1 { font-size: 42px; color: #fff; font-weight: 800; margin-bottom: 8px; }
-        .hero p { font-size: 17px; color: rgba(255,255,255,0.75); }
+        .hero-content {
+            position: relative; z-index: 1;
+            max-width: 800px;
+        }
+        .hero h1 {
+            font-size: 38px;
+            color: #fff;
+            font-weight: 800;
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+        }
+        .hero p {
+            font-size: 16px;
+            color: rgba(255,255,255,0.7);
+            max-width: 600px;
+        }
 
-        .container { max-width: 900px; margin: 0 auto; padding: 40px 20px 60px; }
+        /* ====== 内容区域 ====== */
+        .content {
+            max-width: 860px;
+            padding: 48px 48px 80px;
+        }
 
-        /* ====== 头像卡片 ====== */
+        /* ====== 个人卡片 ====== */
         .profile-card {
             background: #fff;
-            border-radius: 20px;
-            padding: 40px;
-            box-shadow: 0 4px 24px rgba(0,0,0,0.06);
-            display: flex; gap: 36px; align-items: center;
+            border: 1px solid #e8eaed;
+            border-radius: 8px;
+            padding: 36px;
+            display: flex;
+            gap: 32px;
+            align-items: center;
             flex-wrap: wrap;
-            margin-bottom: 30px;
+            margin-bottom: 28px;
         }
         .avatar {
-            width: 140px; height: 140px;
+            width: 120px;
+            height: 120px;
             border-radius: 50%;
-            background: linear-gradient(135deg, #2563eb, #7c3aed);
-            display: flex; align-items: center; justify-content: center;
-            color: #fff; font-size: 56px; font-weight: 700;
+            background: linear-gradient(135deg, #2b5cd9, #1a3a6e);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 44px;
+            font-weight: 700;
             flex-shrink: 0;
-            box-shadow: 0 8px 30px rgba(37,99,235,0.25);
         }
         .profile-info { flex: 1; min-width: 240px; }
-        .profile-info h2 { font-size: 26px; color: #0f233c; }
-        .profile-info .subtitle {
-            color: #2563eb; font-weight: 500; margin-bottom: 12px;
+        .profile-info h2 {
+            font-size: 24px;
+            font-weight: 700;
+            color: #1a1a2e;
         }
-        .profile-info p { color: #64748b; }
+        .profile-info .subtitle {
+            color: #2b5cd9;
+            font-weight: 500;
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+        .profile-info p {
+            color: #555;
+            font-size: 14px;
+        }
 
-        /* ====== 卡片通用 ====== */
+        /* ====== 通用卡片 ====== */
         .card {
             background: #fff;
-            border-radius: 16px;
+            border: 1px solid #e8eaed;
+            border-radius: 8px;
             padding: 32px 36px;
             margin-bottom: 24px;
-            box-shadow: 0 4px 24px rgba(0,0,0,0.06);
-            transition: transform 0.3s;
         }
-        .card:hover { transform: translateY(-2px); }
         .card h2 {
-            font-size: 20px; color: #0f233c;
-            margin-bottom: 16px;
-            display: flex; align-items: center; gap: 10px;
-        }
-        .card h2 .icon {
-            width: 32px; height: 32px;
-            background: linear-gradient(135deg, #2563eb, #7c3aed);
-            border-radius: 8px;
-            display: inline-flex; align-items: center; justify-content: center;
-            color: #fff; font-size: 16px;
+            font-size: 20px;
+            font-weight: 700;
+            color: #1a1a2e;
+            margin-bottom: 18px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #f0f0f5;
         }
 
         /* ====== 技能标签 ====== */
-        .skills { display: flex; flex-wrap: wrap; gap: 10px; }
-        .skill {
-            background: linear-gradient(135deg, #e8eef6, #dbeafe);
-            color: #1e40af;
-            padding: 8px 18px; border-radius: 20px;
-            font-size: 14px; font-weight: 500;
-            transition: all 0.3s; cursor: default;
+        .skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
         }
-        .skill:hover {
-            transform: scale(1.05);
-            box-shadow: 0 4px 12px rgba(37,99,235,0.2);
+        .skill {
+            background: #f0f4ff;
+            color: #2b5cd9;
+            padding: 6px 16px;
+            border-radius: 4px;
+            font-size: 13px;
+            font-weight: 500;
         }
 
         /* ====== 技能条 ====== */
-        .skill-bar { margin-bottom: 14px; }
-        .skill-bar .label { display: flex; justify-content: space-between; margin-bottom: 4px; }
-        .skill-bar .label span:first-child { font-weight: 500; }
-        .skill-bar .label span:last-child { color: #2563eb; }
+        .skill-bar {
+            margin-bottom: 12px;
+        }
+        .skill-bar .label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 4px;
+            font-size: 14px;
+        }
+        .skill-bar .label span:first-child { font-weight: 500; color: #333; }
+        .skill-bar .label span:last-child { color: #2b5cd9; font-size: 13px;}
         .skill-bar .bar {
-            height: 8px; background: #e2e8f0; border-radius: 4px; overflow: hidden;
+            height: 6px;
+            background: #e8eaed;
+            border-radius: 3px;
+            overflow: hidden;
         }
         .skill-bar .bar .fill {
-            height: 100%; border-radius: 4px;
-            background: linear-gradient(90deg, #2563eb, #7c3aed);
-            width: 0;
+            height: 100%;
+            border-radius: 3px;
+            background: #2b5cd9;
         }
-        .fill-90 { width: 90% !important; }
-        .fill-85 { width: 85% !important; }
-        .fill-80 { width: 80% !important; }
-        .fill-75 { width: 75% !important; }
-        .fill-70 { width: 70% !important; }
+        .fill-90 { width: 90%; }
+        .fill-85 { width: 85%; }
+        .fill-80 { width: 80%; }
+        .fill-75 { width: 75%; }
+        .fill-70 { width: 70%; }
 
         /* ====== 时间线 ====== */
-        .timeline { position: relative; padding-left: 30px; }
+        .timeline {
+            position: relative;
+            padding-left: 28px;
+        }
         .timeline::before {
             content: '';
-            position: absolute; left: 10px; top: 8px; bottom: 8px;
-            width: 2px; background: #dbeafe;
+            position: absolute;
+            left: 8px;
+            top: 6px;
+            bottom: 6px;
+            width: 2px;
+            background: #dbeafe;
         }
         .tl-item {
-            position: relative; padding: 12px 0 12px 20px;
-            border-bottom: 1px solid #f1f5f9;
+            position: relative;
+            padding: 10px 0 10px 20px;
+            border-bottom: 1px solid #f5f5f5;
         }
         .tl-item:last-child { border: none; }
         .tl-item::before {
             content: '';
-            position: absolute; left: -24px; top: 18px;
-            width: 10px; height: 10px; border-radius: 50%;
-            background: #2563eb; border: 2px solid #dbeafe;
+            position: absolute;
+            left: -24px;
+            top: 16px;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #2b5cd9;
+            border: 2px solid #dbeafe;
         }
         .tl-item .year {
             display: inline-block;
-            background: linear-gradient(135deg, #2563eb, #7c3aed);
-            color: #fff; padding: 2px 14px; border-radius: 12px;
-            font-size: 12px; font-weight: 600; margin-right: 10px;
+            background: #2b5cd9;
+            color: #fff;
+            padding: 2px 12px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-right: 10px;
         }
-        .tl-item strong { color: #0f233c; }
+        .tl-item strong {
+            color: #1a1a2e;
+        }
+        .tl-item span {
+            color: #555;
+            font-size: 14px;
+        }
+        .card p {
+            color: #555;
+            font-size: 14px;
+        }
 
         footer {
-            text-align: center; padding: 30px 20px;
-            color: #94a3b8; font-size: 13px;
-            border-top: 1px solid #e2e8f0;
+            border-top: 1px solid #e8eaed;
+            padding: 32px 48px;
+            color: #999;
+            font-size: 13px;
         }
 
-        @media (max-width: 768px) {
-            nav { padding: 10px 16px; }
-            nav .nav-links a { margin-left: 14px; font-size: 13px; }
+        /* ====== 响应式 ====== */
+        @media (max-width: 860px) {
+            body { flex-direction: column; }
+            .sidebar {
+                position: relative;
+                width: 100%;
+                min-width: 100%;
+                border-right: none;
+                border-bottom: 1px solid #e8eaed;
+                padding: 16px 0;
+            }
+            .sidebar-header { padding: 0 20px 16px; }
+            .sidebar-nav { display: flex; flex-wrap: wrap; padding: 8px 20px; gap: 4px; }
+            .sidebar-nav a {
+                padding: 6px 14px;
+                border-left: none;
+                border-radius: 4px;
+                font-size: 13px;
+            }
+            .sidebar-footer { display: none; }
+            .main { margin-left: 0; }
+            .hero { padding: 40px 24px 36px; }
             .hero h1 { font-size: 28px; }
+            .content { padding: 32px 20px 48px; }
             .profile-card { padding: 24px; }
             .card { padding: 22px 18px; }
         }
@@ -183,14 +318,29 @@
 </head>
 <body>
 
-<nav>
-    <div class="logo">◈ PCT-100</div>
-    <div class="nav-links">
-        <a href="index.html">产品说明书</a>
-        <a href="about.html" class="active">个人简介</a>
-        <a href="cases.html">应用案例</a>
+<!-- ===== 侧边栏 ===== -->
+<aside class="sidebar">
+    <div class="sidebar-header">
+        <h3>PCT-100</h3>
+        <div class="subtitle">化工控制实训装置</div>
     </div>
-</nav>
+    <nav class="sidebar-nav">
+        <a href="#profile">基本信息</a>
+        <a href="#skills">技能专长</a>
+        <a href="#projects">项目经历</a>
+        <a href="#education">教育背景</a>
+    </nav>
+    <div class="sidebar-footer">
+        <div class="page-links">
+            <a href="index.html">→ 产品说明书</a>
+            <a href="cases.html">→ 应用案例</a>
+            <a href="about.html">→ 个人简介</a>
+        </div>
+    </div>
+</aside>
+
+<!-- ===== 主内容区 ===== -->
+<div class="main">
 
 <header class="hero">
     <div class="hero-content">
@@ -199,19 +349,19 @@
     </div>
 </header>
 
-<div class="container">
+<div class="content">
 
-    <div class="profile-card">
+    <div class="profile-card" id="profile">
         <div class="avatar">A</div>
         <div class="profile-info">
             <h2>Alone2077</h2>
-            <div class="subtitle">◈ 嵌入式开发 / IoT 学习者</div>
+            <div class="subtitle">嵌入式开发 / IoT 学习者</div>
             <p>热衷于 ESP32 嵌入式开发、传感器应用、物联网通信技术。PCT-100 化工控制实训装置从硬件搭建、固件编程到 MQTT 通信协议、Web 展示全部独立完成。</p>
         </div>
     </div>
 
-    <div class="card">
-        <h2><span class="icon">🎯</span> 技能专长</h2>
+    <div class="card" id="skills">
+        <h2>技能专长</h2>
         <div class="skills">
             <span class="skill">ESP32 / Arduino</span>
             <span class="skill">C / C++</span>
@@ -222,7 +372,7 @@
             <span class="skill">Git / GitHub</span>
             <span class="skill">PCB 设计</span>
         </div>
-        <div style="margin-top:20px;">
+        <div style="margin-top: 24px;">
             <div class="skill-bar">
                 <div class="label"><span>C / C++ 嵌入式开发</span><span>90%</span></div>
                 <div class="bar"><div class="fill fill-90"></div></div>
@@ -246,34 +396,39 @@
         </div>
     </div>
 
-    <div class="card">
-        <h2><span class="icon">📁</span> 项目经历</h2>
+    <div class="card" id="projects">
+        <h2>项目经历</h2>
         <div class="timeline">
             <div class="tl-item">
                 <span class="year">2026</span>
-                <strong>PCT-100 化工控制实训装置</strong> — 独立完成硬件搭建与固件开发，实现光照/温度采集、自动控制、MQTT 远程监控。
+                <strong>PCT-100 化工控制实训装置</strong>
+                <span> — 独立完成硬件搭建与固件开发，实现光照/温度采集、自动控制、MQTT 远程监控。</span>
             </div>
             <div class="tl-item">
                 <span class="year">2026</span>
-                <strong>物联网温控系统</strong> — 基于 ESP8266 的远程温度监控系统，支持数据上云与微信推送告警。
+                <strong>物联网温控系统</strong>
+                <span> — 基于 ESP8266 的远程温度监控系统，支持数据上云与微信推送告警。</span>
             </div>
             <div class="tl-item">
                 <span class="year">2025</span>
-                <strong>智能家居小助手</strong> — 使用 ESP32 控制继电器实现灯光/风扇的定时与远程控制。
+                <strong>智能家居小助手</strong>
+                <span> — 使用 ESP32 控制继电器实现灯光/风扇的定时与远程控制。</span>
             </div>
         </div>
     </div>
 
-    <div class="card">
-        <h2><span class="icon">🎓</span> 教育背景</h2>
+    <div class="card" id="education">
+        <h2>教育背景</h2>
         <p>化工自动化技术专业 — 正在学习工业控制、PLC编程、传感器技术、物联网应用等课程。致力于将传统的化工自动化与新兴的物联网技术结合。</p>
     </div>
 
 </div>
 
 <footer>
-    © 2025 PCT-100 系列 · 个人简介
+    &copy; 2025 PCT-100 系列 · 个人简介
 </footer>
+
+</div>
 
 </body>
 </html>
