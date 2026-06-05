@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>应用案例 - PCT-100</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: "Microsoft YaHei", "PingFang SC", Arial, sans-serif;
+            color: #333;
+            background: #f5f7fa;
+            line-height: 1.8;
+        }
+        nav {
+            position: sticky;
+            top: 0;
+            background: #1a3a5c;
+            padding: 14px 40px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            z-index: 100;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+        }
+        nav .logo { color: #fff; font-size: 20px; font-weight: bold; }
+        nav .nav-links a {
+            color: #cfddee; margin-left: 28px; font-size: 15px;
+            transition: color 0.2s; text-decoration: none;
+        }
+        nav .nav-links a:hover,
+        nav .nav-links a.active { color: #fff; }
+
+        .hero {
+            background: linear-gradient(135deg, #1a3a5c 0%, #2d6a9f 100%);
+            color: #fff; text-align: center; padding: 70px 20px 60px;
+        }
+        .hero h1 { font-size: 36px; margin-bottom: 10px; }
+        .hero p { font-size: 18px; opacity: 0.85; max-width: 700px; margin: 0 auto; }
+
+        .container { max-width: 1000px; margin: 0 auto; padding: 40px 20px; }
+
+        .case-card {
+            background: #fff;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 28px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+            display: flex;
+            flex-wrap: wrap;
+        }
+        .case-img {
+            width: 280px; min-height: 200px;
+            background: linear-gradient(135deg, #e8eef6, #cfddee);
+            display: flex; align-items: center; justify-content: center;
+            color: #1a3a5c; font-size: 60px; flex-shrink: 0;
+        }
+        .case-body { flex: 1; padding: 28px 30px; min-width: 250px; }
+        .case-body h2 { font-size: 20px; color: #1a3a5c; margin-bottom: 8px; }
+        .case-body .tag {
+            display: inline-block;
+            background: #e8eef6; color: #1a3a5c;
+            padding: 2px 10px; border-radius: 10px;
+            font-size: 12px; margin-right: 6px; margin-bottom: 10px;
+        }
+        .case-body p { margin-bottom: 10px; }
+
+        .highlight-box {
+            background: #fff;
+            border-radius: 10px;
+            padding: 30px 35px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+            text-align: center;
+        }
+        .highlight-box h2 { font-size: 20px; color: #1a3a5c; margin-bottom: 15px; }
+        .stats { display: flex; justify-content: center; gap: 40px; flex-wrap: wrap; margin: 20px 0; }
+        .stat-item { text-align: center; }
+        .stat-item .num { font-size: 32px; font-weight: bold; color: #2d6a9f; }
+        .stat-item .label { font-size: 14px; color: #888; }
+
+        footer { text-align: center; padding: 30px 20px; color: #888; font-size: 14px; }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">PCT-100 系列</div>
+        <div class="nav-links">
+            <a href="index.html">产品说明书</a>
+            <a href="about.html">个人简介</a>
+            <a href="cases.html" class="active">应用案例</a>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <h1>应用案例</h1>
+        <p>PCT-100 化工控制实训装置在教学与实际中的应用场景</p>
+    </header>
+
+    <div class="container">
+
+        <!-- 案例1 -->
+        <div class="case-card">
+            <div class="case-img">🧪</div>
+            <div class="case-body">
+                <h2>案例一：化工反应釜温度监控实训</h2>
+                <div>
+                    <span class="tag">温度控制</span>
+                    <span class="tag">自动模式</span>
+                    <span class="tag">阈值设定</span>
+                </div>
+                <p>利用 PCT-100 的 DS18B20 温度传感器实时监测模拟反应釜温度，当温度超过设定阈值时自动启动风扇降温，低于阈值时自动关闭。学生在实训中学习温度闭环控制原理、阈值设定方法以及自动控制系统的搭建。</p>
+                <p><strong>涉及知识点：</strong> 传感器采集、阈值比较、继电器控制、自动/手动模式切换</p>
+            </div>
+        </div>
+
+        <!-- 案例2 -->
+        <div class="case-card">
+            <div class="case-img">💡</div>
+            <div class="case-body">
+                <h2>案例二：光照强度自适应调节系统</h2>
+                <div>
+                    <span class="tag">光照控制</span>
+                    <span class="tag">传感器采集</span>
+                    <span class="tag">ADC</span>
+                </div>
+                <p>通过光敏电阻采集环境光照强度，ADC 转换为数字量后与设定阈值比较。当光照不足时自动开启照明，光照充足时关闭。模拟化工生产车间根据环境光线自动调节照明的实际场景。</p>
+                <p><strong>涉及知识点：</strong> ADC 采集、光敏电阻特性、阈值控制、系统联调</p>
+            </div>
+        </div>
+
+        <!-- 案例3 -->
+        <div class="case-card">
+            <div class="case-img">📡</div>
+            <div class="case-body">
+                <h2>案例三：基于 MQTT 的远程监控实训</h2>
+                <div>
+                    <span class="tag">物联网</span>
+                    <span class="tag">MQTT</span>
+                    <span class="tag">远程控制</span>
+                </div>
+                <p>通过 MQTT 协议将 PCT-100 接入物联网云平台，学生可以在手机或电脑上远程查看温度、光照数据，并远程控制灯光和风扇的开关。实训内容涵盖 MQTT 协议理解、JSON 数据格式、发布/订阅模式、远程控制逻辑设计等。</p>
+                <p><strong>涉及知识点：</strong> MQTT 协议、JSON 数据格式、WiFi 通信、远程控制</p>
+            </div>
+        </div>
+
+        <!-- 统计数据 -->
+        <div class="highlight-box">
+            <h2>实训数据一览</h2>
+            <div class="stats">
+                <div class="stat-item">
+                    <div class="num">3</div>
+                    <div class="label">核心实训模块</div>
+                </div>
+                <div class="stat-item">
+                    <div class="num">8+</div>
+                    <div class="label">可实训项目</div>
+                </div>
+                <div class="stat-item">
+                    <div class="num">2</div>
+                    <div class="label">控制模式（自动/手动）</div>
+                </div>
+                <div class="stat-item">
+                    <div class="num">1</div>
+                    <div class="label">套完整的物联网链路</div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <footer>
+        &copy; 2025 PCT-100 系列 &nbsp;|&nbsp; 应用案例
+    </footer>
+
+</body>
+</html>

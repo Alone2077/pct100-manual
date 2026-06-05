@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>个人简介 - PCT-100</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: "Microsoft YaHei", "PingFang SC", Arial, sans-serif;
+            color: #333;
+            background: #f5f7fa;
+            line-height: 1.8;
+        }
+        nav {
+            position: sticky;
+            top: 0;
+            background: #1a3a5c;
+            padding: 14px 40px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            z-index: 100;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+        }
+        nav .logo { color: #fff; font-size: 20px; font-weight: bold; }
+        nav .nav-links a {
+            color: #cfddee; margin-left: 28px; font-size: 15px;
+            transition: color 0.2s; text-decoration: none;
+        }
+        nav .nav-links a:hover,
+        nav .nav-links a.active { color: #fff; }
+
+        .hero {
+            background: linear-gradient(135deg, #1a3a5c 0%, #2d6a9f 100%);
+            color: #fff; text-align: center; padding: 70px 20px 60px;
+        }
+        .hero h1 { font-size: 36px; margin-bottom: 10px; }
+        .hero p { font-size: 18px; opacity: 0.85; }
+
+        .container { max-width: 900px; margin: 0 auto; padding: 40px 20px; }
+
+        .profile-card {
+            background: #fff;
+            border-radius: 12px;
+            padding: 40px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+            display: flex;
+            gap: 40px;
+            align-items: flex-start;
+            flex-wrap: wrap;
+        }
+        .profile-avatar {
+            width: 150px; height: 150px;
+            background: linear-gradient(135deg, #2d6a9f, #1a3a5c);
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            color: #fff; font-size: 60px; font-weight: bold;
+            flex-shrink: 0;
+        }
+        .profile-info { flex: 1; min-width: 250px; }
+        .profile-info h2 { font-size: 26px; color: #1a3a5c; margin-bottom: 5px; }
+        .profile-info .title { color: #2d6a9f; font-size: 16px; margin-bottom: 15px; }
+        .profile-info p { margin-bottom: 10px; }
+
+        section {
+            background: #fff;
+            border-radius: 10px;
+            padding: 30px 35px;
+            margin-top: 28px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+        }
+        section h2 {
+            font-size: 20px;
+            color: #1a3a5c;
+            border-left: 4px solid #2d6a9f;
+            padding-left: 14px;
+            margin-bottom: 15px;
+        }
+
+        .skill-list { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+        .skill-tag {
+            background: #e8eef6; color: #1a3a5c;
+            padding: 6px 16px; border-radius: 20px;
+            font-size: 14px;
+        }
+
+        .timeline-item {
+            padding: 8px 0; border-bottom: 1px solid #f0f0f0;
+        }
+        .timeline-item:last-child { border-bottom: none; }
+        .timeline-item .year {
+            display: inline-block;
+            background: #2d6a9f; color: #fff;
+            padding: 2px 12px; border-radius: 12px;
+            font-size: 13px; margin-right: 12px;
+        }
+
+        footer { text-align: center; padding: 30px 20px; color: #888; font-size: 14px; }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">PCT-100 系列</div>
+        <div class="nav-links">
+            <a href="index.html">产品说明书</a>
+            <a href="about.html" class="active">个人简介</a>
+            <a href="cases.html">应用案例</a>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <h1>个人简介</h1>
+        <p>认识 PCT-100 背后的开发者</p>
+    </header>
+
+    <div class="container">
+
+        <div class="profile-card">
+            <div class="profile-avatar">A</div>
+            <div class="profile-info">
+                <h2>Alone2077</h2>
+                <div class="title">嵌入式开发学习者 · 物联网技术爱好者</div>
+                <p>热衷于 ESP32 嵌入式开发、传感器应用、物联网通信技术。目前正在深入学习化工自动化控制与工业物联网方向。</p>
+                <p>本PCT-100化工控制实训装置项目，从硬件电路设计、传感器选型、到固件编程、MQTT通信协议、Web展示全部独立完成。</p>
+            </div>
+        </div>
+
+        <section>
+            <h2>技能专长</h2>
+            <div class="skill-list">
+                <span class="skill-tag">ESP32 / Arduino</span>
+                <span class="skill-tag">C / C++</span>
+                <span class="skill-tag">MQTT / IoT</span>
+                <span class="skill-tag">传感器采集</span>
+                <span class="skill-tag">自动控制</span>
+                <span class="skill-tag">HTML / CSS</span>
+                <span class="skill-tag">Git / GitHub</span>
+                <span class="skill-tag">PCB 设计</span>
+            </div>
+        </section>
+
+        <section>
+            <h2>项目经历</h2>
+            <div class="timeline-item">
+                <span class="year">2026</span>
+                <strong>PCT-100 化工控制实训装置</strong> — 独立完成硬件搭建与固件开发，实现光照/温度采集、自动控制、MQTT远程监控。
+            </div>
+            <div class="timeline-item">
+                <span class="year">2026</span>
+                <strong>物联网温控系统</strong> — 基于ESP8266的远程温度监控系统，支持数据上云与微信推送告警。
+            </div>
+            <div class="timeline-item">
+                <span class="year">2025</span>
+                <strong>智能家居小助手</strong> — 使用 ESP32 控制继电器实现灯光/风扇的定时与远程控制。
+            </div>
+        </section>
+
+        <section>
+            <h2>教育背景</h2>
+            <p>化工自动化技术专业 — 正在学习工业控制、PLC编程、传感器技术、物联网应用等课程。</p>
+        </section>
+
+    </div>
+
+    <footer>
+        &copy; 2025 PCT-100 系列 &nbsp;|&nbsp; 个人简介
+    </footer>
+
+</body>
+</html>
